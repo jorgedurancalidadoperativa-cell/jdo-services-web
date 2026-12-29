@@ -51,7 +51,7 @@ export default function PropertyCarePage() {
     <main className="pc-page">
       <header className="pc-header">
         <a className="pc-header-logo" href="/" aria-label="Regresar a J D O SERVICES">
-          <Image src="/jdo-property-care-logo.png" alt="J D O SERVICES PROPERTY CARE" width={1774} height={887} priority />
+          <Image src="/jdo-property-care-logo.png" alt="J D O SERVICES PROPERTY CARE" width={1358} height={480} priority />
         </a>
         <nav className="pc-nav" aria-label="Navegación PROPERTY CARE">
           <a href="#membresia">Membresía</a>
@@ -192,7 +192,7 @@ export default function PropertyCarePage() {
 
       <footer className="pc-footer">
         <div className="pc-container pc-footer-inner">
-          <a href="/" aria-label="J D O SERVICES, página principal"><Image src="/jdo-property-care-logo.png" alt="J D O SERVICES PROPERTY CARE" width={1774} height={887} /></a>
+          <a href="/" aria-label="J D O SERVICES, página principal"><Image src="/jdo-property-care-logo.png" alt="J D O SERVICES PROPERTY CARE" width={1358} height={480} /></a>
           <p>Una unidad de negocio de J D O SERVICES.<br />Mantenimiento residencial y administración inmobiliaria.</p>
           <span>© 2026 J D O SERVICES. Todos los derechos reservados.</span>
         </div>

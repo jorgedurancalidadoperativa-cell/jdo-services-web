@@ -6,3 +6,22 @@
 .gj-social-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:2px}.gj-social-links a{display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid #3b4144;color:#bfc5c7;font-size:10px;transition:.2s}.gj-social-links a:hover{border-color:#a3ff12;color:#fff}.gj-page a:focus-visible,.gj-page button:focus-visible{outline:2px solid var(--gj-green);outline-offset:4px}
 
 .gj-intro-mark{display:flex;align-items:center;gap:13px;margin-top:28px;padding:15px 17px;background:#fff;border:1px solid #d9dcda;max-width:280px}.gj-intro-mark img{width:54px;height:38px;object-fit:contain}.gj-intro-mark span{display:grid;gap:4px}.gj-intro-mark strong{font:800 11px Manrope;letter-spacing:1.5px;color:#17191b}.gj-intro-mark small{font-size:7px;letter-spacing:1.7px;color:#7c8386}
+
+/* V1.1.2 - official business-unit cards: black surfaces, original marks and brand-color frames */
+.gj-unit-card{background:linear-gradient(145deg,#111416,#070809)!important;color:#f5f7f7!important;border:1.5px solid var(--unit-color)!important;border-radius:5px!important;min-height:340px;box-shadow:0 8px 24px #0002;cursor:pointer}
+.gj-unit-card:before{display:none!important}
+.gj-unit-card:after{border-color:color-mix(in srgb,var(--unit-color) 34%,transparent)!important;box-shadow:0 0 100px color-mix(in srgb,var(--unit-color) 9%,transparent)!important}
+.gj-unit-card:hover{transform:translateY(-5px)!important;border-color:var(--unit-color)!important;box-shadow:0 18px 50px #0003,0 0 26px color-mix(in srgb,var(--unit-color) 18%,transparent)!important}
+.gj-unit-services{--unit-color:#a3ff12!important}
+.gj-unit-property{--unit-color:#b32cff!important}
+.gj-unit-top,.gj-unit-property .gj-unit-top{color:#aeb6b9!important}
+.gj-unit-open{color:var(--unit-color)!important;border:1px solid color-mix(in srgb,var(--unit-color) 65%,#343a3d)!important;background:#0a0c0e!important}
+.gj-unit-logo{height:104px;margin:22px 0 11px!important}
+.gj-services-logo img{width:min(100%,380px)!important;height:90px!important;object-fit:contain!important;object-position:left center!important}
+.gj-property-logo{width:min(100%,390px)!important;height:104px!important;margin:20px 0 8px!important;padding:3px 0!important;background:transparent!important;border:0!important}
+.gj-property-logo img{width:min(100%,390px)!important;height:98px!important;object-fit:contain!important;object-position:left center!important}
+.gj-unit-title{color:#f6f7f7!important;font-size:21px!important}
+.gj-unit-desc,.gj-unit-property .gj-unit-desc{color:#b7c0c3!important;max-width:480px}
+.gj-unit-link{color:var(--unit-color)!important;letter-spacing:1.4px!important}
+.gj-unit-card:focus-visible{outline:2px solid var(--unit-color)!important;outline-offset:5px}
+@media(max-width:680px){.gj-unit-card{min-height:315px!important;padding:22px!important}.gj-unit-logo{height:90px!important}.gj-services-logo img{height:75px!important}.gj-property-logo{height:88px!important}.gj-property-logo img{height:84px!important}}

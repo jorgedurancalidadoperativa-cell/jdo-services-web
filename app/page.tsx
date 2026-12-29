@@ -3,11 +3,27 @@
 import Image from 'next/image';
 import { useState } from 'react';
 import {
-  ArrowDown, ArrowRight, ArrowUpRight, Bell, Building2, Camera, Check, Facebook, Instagram,
+  ArrowDown, ArrowRight, ArrowUpRight, Bell, Building2, Camera, Check,
   CheckCircle2, ChevronUp, ClipboardList, Droplets, Flower2, House, Menu,
   MessageCircle, Paintbrush, ShieldCheck, Smartphone, Sparkles, Users,
   Wrench, X, Zap, QrCode, Snowflake, Bug,
 } from 'lucide-react';
+
+// Brand marks are intentionally inline SVGs: lucide-react contains interface icons,
+// not official Facebook or Instagram brand exports.
+const FacebookBrandIcon = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+    <path d="M13.5 21v-8h2.7l.4-3.1h-3.1V8c0-.9.3-1.5 1.6-1.5h1.6V3.7c-.8-.1-1.5-.2-2.6-.2-2.6 0-4.4 1.6-4.4 4.5v1.9H6.8V13h2.9v8z" />
+  </svg>
+);
+
+const InstagramBrandIcon = ({ size = 16 }: { size?: number }) => (
+  <svg width={size} height={size} viewBox="0 0 24 24" fill="none" aria-hidden="true">
+    <rect x="3.5" y="3.5" width="17" height="17" rx="5" stroke="currentColor" strokeWidth="1.8" />
+    <circle cx="12" cy="12" r="4" stroke="currentColor" strokeWidth="1.8" />
+    <circle cx="17.6" cy="6.7" r="1.1" fill="currentColor" />
+  </svg>
+);
 
 const WA_NUMBER = '5216568672099';
 const whatsapp = (message: string) => `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
@@ -75,12 +91,12 @@ const serviceItems: ServiceItem[] = [
     ], icon: Flower2,
   },
   {
-    title: 'Limpieza de áreas comunes',
-    summary: 'Limpieza y conservación de espacios compartidos del residencial o instalación.',
+    title: 'Limpieza general y áreas comunes',
+    summary: 'Limpieza y conservación de calles y espacios compartidos del residencial.',
     details: [
-      'Limpieza de las áreas comunes incluidas en el servicio contratado.',
-      'Conservación del orden y presentación de los espacios.',
-      'Reporte de condiciones que requieran mantenimiento adicional.',
+      'Limpieza general de las áreas comunes incluidas en el servicio contratado.',
+      'Recolección de residuos y conservación del orden de los espacios.',
+      'Reporte de condiciones que requieran mantenimiento o atención adicional.',
     ], icon: Sparkles,
   },
   {
@@ -120,6 +136,15 @@ const serviceItems: ServiceItem[] = [
     ], icon: House,
   },
   {
+    title: 'Lavado de tinacos',
+    summary: 'Limpieza preventiva de tinacos para contribuir al cuidado del almacenamiento de agua.',
+    details: [
+      'Programación del servicio conforme a la propuesta y las condiciones del residencial.',
+      'La frecuencia semestral se contempla cuando así esté incluida en el servicio contratado.',
+      'Reporte de condiciones observadas que requieran atención adicional.',
+    ], icon: Droplets,
+  },
+  {
     title: 'Servicios para empresas',
     summary: 'Soluciones de mantenimiento para condominios, residenciales y empresas.',
     details: [
@@ -131,10 +156,10 @@ const serviceItems: ServiceItem[] = [
 ];
 
 const appFeatures = [
-  { title: 'Control de accesos con QR', text: 'Genera códigos QR para visitas y facilita un acceso ordenado y controlado.', icon: QrCode },
-  { title: 'Información en tiempo real', text: 'Consulta avisos y el estatus operativo de áreas comunes desde la plataforma.', icon: Bell },
-  { title: 'Reportes con evidencia', text: 'Registra incidencias, adjunta evidencia y consulta su seguimiento.', icon: Camera },
-  { title: 'Un espacio conectado', text: 'Conecta a residentes, administración y personal operativo desde un mismo lugar.', icon: Smartphone },
+  { title: 'Códigos QR para visitas', text: 'Genera y comparte códigos QR temporales para facilitar el control de acceso de tus visitantes.', icon: QrCode },
+  { title: 'Vehículos e historial de accesos', text: 'Administra los vehículos registrados y consulta el historial de accesos desde la plataforma.', icon: ClipboardList },
+  { title: 'Notificaciones en tiempo real', text: 'Recibe avisos e información relevante sobre la operación y las áreas comunes.', icon: Bell },
+  { title: 'Reportes y seguimiento', text: 'Registra incidencias, adjunta evidencia y consulta su avance con administración y operación.', icon: Camera },
 ];
 
 const propertyCoverage = [
@@ -212,7 +237,7 @@ export default function Home() {
           <div className="gj-unit-grid">
             <button type="button" className={`gj-unit-card gj-unit-services ${expanded === 'services' ? 'is-active' : ''}`} onClick={() => toggle('services')} aria-expanded={expanded === 'services'} aria-controls="services-details">
               <span className="gj-unit-top"><span>UNIDAD DE NEGOCIO 01</span><span className="gj-unit-open">{expanded === 'services' ? <ChevronUp /> : <ArrowUpRight />}</span></span>
-              <span className="gj-unit-logo gj-services-logo"><Image src="/logo-jdo-services-white.png" alt="J D O SERVICES" width={800} height={222} /></span>
+              <span className="gj-unit-logo gj-services-logo"><Image src="/logo-jdo-services-black.png" alt="J D O SERVICES" width={800} height={222} /></span>
               <span className="gj-unit-title">J D O SERVICES</span>
               <span className="gj-unit-desc">Mantenimiento, conservación y administración de comunidades residenciales y espacios de trabajo.</span>
               <span className="gj-unit-link">{expanded === 'services' ? 'CERRAR INFORMACIÓN' : 'EXPLORAR SERVICIOS'} <ArrowRight size={16} /></span>
@@ -312,7 +337,7 @@ export default function Home() {
       <section className="gj-contact" id="contacto">
         <div className="gj-container gj-contact-inner">
           <div><span className="gj-kicker">CONTACTO CORPORATIVO</span><h2>Construyamos<br /><em>la siguiente solución.</em></h2><p>Para información institucional, alianzas comerciales o servicios de nuestras unidades de negocio, ponte en contacto con nosotros.</p></div>
-          <div className="gj-contact-card"><span>GRUPO JDO</span><a href="tel:+5216568672099">656 867 2099</a><a href="mailto:jdoservicesresidencial@gmail.com">jdoservicesresidencial@gmail.com</a><a className="gj-contact-button" href={whatsapp('Hola, quiero contactar a GRUPO JDO.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Contactar por WhatsApp</a><div className="gj-social-links"><a href="https://www.facebook.com/share/1BpJ1kDTvk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><Facebook size={16} /> Facebook</a><a href="https://www.instagram.com/jdo.services?igsi=eGdwcTltaDB4NDRi" target="_blank" rel="noopener noreferrer"><Instagram size={16} /> Instagram</a></div></div>
+          <div className="gj-contact-card"><span>GRUPO JDO</span><a href="tel:+5216568672099">656 867 2099</a><a href="mailto:jdoservicesresidencial@gmail.com">jdoservicesresidencial@gmail.com</a><a className="gj-contact-button" href={whatsapp('Hola, quiero contactar a GRUPO JDO.')} target="_blank" rel="noopener noreferrer"><MessageCircle size={17} /> Contactar por WhatsApp</a><div className="gj-social-links"><a href="https://www.facebook.com/share/1BpJ1kDTvk/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer"><FacebookBrandIcon size={16} /> Facebook</a><a href="https://www.instagram.com/jdo.services?igsi=eGdwcTltaDB4NDRi" target="_blank" rel="noopener noreferrer"><InstagramBrandIcon size={16} /> Instagram</a></div></div>
         </div>
       </section>
 

@@ -38,8 +38,8 @@ const coverage = [
 ];
 
 export const metadata = {
-  title: 'JDO PROPERTY CARE | Mantenimiento residencial',
-  description: 'Membresía anual de mantenimiento residencial y administración inmobiliaria de JDO SERVICES. Conoce la cobertura y contáctanos por WhatsApp.',
+  title: 'JDO PROPERTY CARE | Una unidad de negocio de GRUPO JDO',
+  description: 'Membresía de mantenimiento residencial, cuidado de inmuebles y servicios de administración inmobiliaria de JDO PROPERTY CARE, una unidad de negocio de GRUPO JDO.',
 };
 
 export default function PropertyCarePage() {
@@ -50,8 +50,9 @@ export default function PropertyCarePage() {
   return (
     <main className="pc-page">
       <header className="pc-header">
-        <a className="pc-header-logo" href="/" aria-label="Regresar a J D O SERVICES">
-          <Image src="/jdo-property-care-logo.png" alt="J D O SERVICES PROPERTY CARE" width={1358} height={480} priority />
+        <a className="pc-header-logo" href="/" aria-label="Regresar al portal corporativo GRUPO JDO">
+          <Image src="/logo-jdo-property-care.png" alt="J D O SERVICES PROPERTY CARE" width={1358} height={480} priority />
+          <span>UNA UNIDAD DE NEGOCIO DE GRUPO JDO</span>
         </a>
         <nav className="pc-nav" aria-label="Navegación PROPERTY CARE">
           <a href="#membresia">Membresía</a>
@@ -68,7 +69,7 @@ export default function PropertyCarePage() {
         <div className="pc-hero-photo" aria-hidden="true" />
         <div className="pc-hero-shade" aria-hidden="true" />
         <div className="pc-container pc-hero-content">
-          <div className="pc-eyebrow"><span /> J D O SERVICES PRESENTA</div>
+          <div className="pc-eyebrow"><span /> UNA UNIDAD DE NEGOCIO DE GRUPO JDO</div>
           <h1>JDO PROPERTY<br /><em>CARE.</em></h1>
           <p className="pc-hero-subtitle">MANTENIMIENTO RESIDENCIAL Y ADMINISTRACIÓN INMOBILIARIA</p>
           <p className="pc-hero-copy">Nos encargamos de mantener tu propiedad en óptimas condiciones. Disfruta de la tranquilidad de contar con un equipo técnico para atender las necesidades de mantenimiento de tu inmueble.</p>
@@ -192,9 +193,9 @@ export default function PropertyCarePage() {
 
       <footer className="pc-footer">
         <div className="pc-container pc-footer-inner">
-          <a href="/" aria-label="J D O SERVICES, página principal"><Image src="/jdo-property-care-logo.png" alt="J D O SERVICES PROPERTY CARE" width={1358} height={480} /></a>
-          <p>Una unidad de negocio de J D O SERVICES.<br />Mantenimiento residencial y administración inmobiliaria.</p>
-          <span>© 2026 J D O SERVICES. Todos los derechos reservados.</span>
+          <a href="/" aria-label="Regresar al portal corporativo GRUPO JDO"><Image src="/logo-jdo-property-care.png" alt="J D O SERVICES PROPERTY CARE" width={1358} height={480} /></a>
+          <p>Una unidad de negocio de GRUPO JDO.<br />Mantenimiento residencial y cuidado de inmuebles.</p>
+          <span>© 2026 GRUPO JDO. Todos los derechos reservados.</span>
         </div>
       </footer>
       <a className="pc-float-wa" href={whatsapp(generalMessage)} target="_blank" rel="noopener noreferrer" aria-label="Contactar a JDO PROPERTY CARE por WhatsApp"><MessageCircle size={25} /><span>WhatsApp</span></a>
